@@ -1,1 +1,1 @@
-This is a new github repo in sake of the dsa assignment
+This is a new github repo in point of the dsa assignment
