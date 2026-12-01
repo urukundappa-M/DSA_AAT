@@ -7,8 +7,8 @@
 #include "Display.h"
 #include "Utils.h"
 
-/* Asks for a train number. Returns the train, or NULL (after printing
-   an error) if there is no such train. */
+
+
 static Train* selectTrain(void) {
     int trainNo = readInt("Enter train number: ", 1, 99999);
     Train* train = findTrain(trainNo);
@@ -92,7 +92,7 @@ int main(void) {
         }
     } while (choice != 8);
 
-    /* C has no destructors: free every waiting passenger before exiting. */
+    
     cleanupTrains();
     return 0;
 }

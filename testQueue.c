@@ -1,8 +1,8 @@
-/* Standalone test for Module 1: PassengerNode + WaitingQueue (C version).
-   Build and run from the project root:
-     gcc -std=c99 -Wall -Wextra -Iinclude src/Passenger.c src/WaitingQueue.c tests/test_queue.c -o test_queue
-     test_queue
-*/
+
+
+
+
+
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -21,7 +21,7 @@ static void check(bool condition, const char* description) {
     }
 }
 
-/* Helper: add a passenger with just a PNR and name */
+
 static void add(WaitingQueue* q, int pnr, const char* name) {
     enqueue(q, createPassengerNode(pnr, name, 20, 'M', 1));
 }
@@ -59,7 +59,7 @@ int main(void) {
 
     printf("\nTest 4: remove middle and last\n");
     add(&q, 104, "Kiran");
-    add(&q, 105, "Divya");         /* queue: 102 103 104 105 */
+    add(&q, 105, "Divya");         
     check(removeByPnr(&q, 104), "removed middle (104)");
     check(queueSize(&q) == 3, "size is 3");
     check(getPosition(&q, 105) == 3, "105 is at position 3");
@@ -69,7 +69,7 @@ int main(void) {
     check(peekRear(&q)->pnr == 103, "rear moved back to 103");
     check(peekRear(&q)->next == NULL, "rear->next is NULL");
 
-    add(&q, 106, "Sana");          /* queue: 102 103 106 */
+    add(&q, 106, "Sana");          
     check(peekRear(&q)->pnr == 106, "new passenger became rear");
     check(getPosition(&q, 106) == 3, "106 is at position 3");
 

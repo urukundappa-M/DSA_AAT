@@ -8,8 +8,8 @@ void initQueue(WaitingQueue* q) {
     q->count = 0;
 }
 
-/* Walk from front, freeing each node.
-   Save 'next' BEFORE freeing, because we cannot read a freed node. */
+
+
 void destroyQueue(WaitingQueue* q) {
     PassengerNode* current = q->front;
     while (current != NULL) {
@@ -30,38 +30,38 @@ int queueSize(const WaitingQueue* q) {
     return q->count;
 }
 
-/* O(1): the rear pointer lets us add without walking the list. */
+
 void enqueue(WaitingQueue* q, PassengerNode* node) {
     if (node == NULL) {
         return;
     }
-    node->next = NULL;          /* new last node points to nothing */
+    node->next = NULL;          
 
-    if (q->rear == NULL) {      /* queue was empty */
+    if (q->rear == NULL) {      
         q->front = node;
-        q->rear = node;         /* single node: front == rear */
+        q->rear = node;         
     } else {
-        q->rear->next = node;   /* old last node links to the new one */
-        q->rear = node;         /* rear moves to the new node */
+        q->rear->next = node;   
+        q->rear = node;         
     }
     q->count++;
 }
 
-/* O(1): remove from the front. */
+
 PassengerNode* dequeue(WaitingQueue* q) {
     if (q->front == NULL) {
-        return NULL;            /* empty queue */
+        return NULL;            
     }
     PassengerNode* removed = q->front;
-    q->front = q->front->next;  /* front moves to the second node */
+    q->front = q->front->next;  
 
-    if (q->front == NULL) {     /* we just removed the only node */
-        q->rear = NULL;         /* IMPORTANT: rear must be reset too */
+    if (q->front == NULL) {     
+        q->rear = NULL;         
     }
 
-    removed->next = NULL;       /* detach it fully from the list */
+    removed->next = NULL;       
     q->count--;
-    return removed;             /* caller must free it */
+    return removed;             
 }
 
 PassengerNode* findByPnr(const WaitingQueue* q, int pnr) {
@@ -85,11 +85,11 @@ int getPosition(const WaitingQueue* q, int pnr) {
         current = current->next;
         position++;
     }
-    return 0;                   /* not in this queue */
+    return 0;                   
 }
 
-/* Two pointers: 'current' is the node being checked,
-   'previous' is the node just before it (needed to re-link around it). */
+
+
 bool removeByPnr(WaitingQueue* q, int pnr) {
     PassengerNode* previous = NULL;
     PassengerNode* current = q->front;
@@ -100,22 +100,22 @@ bool removeByPnr(WaitingQueue* q, int pnr) {
     }
 
     if (current == NULL) {
-        return false;           /* PNR not in this queue */
+        return false;           
     }
 
-    /* Step 1: unlink 'current' from the list */
+    
     if (current == q->front) {
-        q->front = current->next;           /* removing the first node */
+        q->front = current->next;           
     } else {
-        previous->next = current->next;     /* removing a middle or last node */
+        previous->next = current->next;     
     }
 
-    /* Step 2: fix rear if we removed the last node */
+    
     if (current == q->rear) {
-        q->rear = previous;                 /* NULL if it was the only node */
+        q->rear = previous;                 
     }
 
-    /* Step 3: free memory and update the count */
+    
     free(current);
     q->count--;
     return true;

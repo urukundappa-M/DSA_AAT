@@ -5,7 +5,7 @@
 #include <ctype.h>
 #include <errno.h>
 
-/* ---------------- PNR generation ---------------- */
+
 
 static int nextPnr = 100001;
 
@@ -13,9 +13,9 @@ int generatePnr(void) {
     return nextPnr++;
 }
 
-/* ---------------- helpers (private to this file) ---------------- */
 
-/* Removes leading and trailing spaces from s (in place). */
+
+
 static void trim(char* s) {
     int len = (int)strlen(s);
     int start = 0;
@@ -31,7 +31,7 @@ static void trim(char* s) {
     s[newLen] = '\0';
 }
 
-/* Reads one line into buffer. Exits the program if input has ended. */
+
 static void readLineOrExit(char* buffer, int size) {
     if (fgets(buffer, size, stdin) == NULL) {
         printf("\n  Input closed. Exiting.\n");
@@ -40,22 +40,22 @@ static void readLineOrExit(char* buffer, int size) {
 
     size_t len = strlen(buffer);
     if (len > 0 && buffer[len - 1] == '\n') {
-        buffer[len - 1] = '\0';          /* normal case: remove the newline */
+        buffer[len - 1] = '\0';          
     } else {
-        /* No newline: the line was longer than the buffer (or it was the
-           last line of the input). Discard whatever is left of the line. */
+        
+
         int c;
         bool wasTooLong = false;
         while ((c = getchar()) != '\n' && c != EOF) {
             wasTooLong = true;
         }
         if (wasTooLong) {
-            buffer[0] = '\0';            /* treat an over-long line as invalid */
+            buffer[0] = '\0';            
         }
     }
 }
 
-/* ---------------- public input functions ---------------- */
+
 
 int readInt(const char* prompt, int minValue, int maxValue) {
     char line[64];
@@ -94,7 +94,7 @@ void readName(const char* prompt, char* buffer, int size) {
             if (isalpha(c)) {
                 hasLetter = true;
             } else if (c != ' ') {
-                ok = false;      /* digits, symbols, tabs are not allowed */
+                ok = false;      
             }
         }
 

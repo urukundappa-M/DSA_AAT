@@ -1,8 +1,8 @@
-/* Integration test: booking, waiting list, cancellation, promotion, search.
-   Build and run from the project root:
-     gcc -std=c99 -Wall -Wextra -Iinclude src/Passenger.c src/WaitingQueue.c src/TrainManager.c src/Utils.c src/Search.c src/Booking.c tests/test_booking.c -o test_booking
-     test_booking
-*/
+
+
+
+
+
 
 #include <stdio.h>
 #include "TrainManager.h"
@@ -28,9 +28,9 @@ static const char* names[] = {"Alpha", "Bravo", "Charlie", "Delta", "Echo",
 
 int main(void) {
     initTrains();
-    Train* t101 = findTrain(101);   /* 3 seats */
-    Train* t102 = findTrain(102);   /* 5 seats */
-    Train* t103 = findTrain(103);   /* 6 seats */
+    Train* t101 = findTrain(101);   
+    Train* t102 = findTrain(102);   
+    Train* t103 = findTrain(103);   
 
     printf("Test 1: invalid inputs\n");
     check(findTrain(999) == NULL, "train 999 does not exist");
@@ -164,7 +164,7 @@ int main(void) {
           "front moved to the next node");
     check(queueSize(&t103->waitingList) == 2, "2 left waiting");
 
-    /* Cancel any confirmed seat on train 103 -> the new front is promoted */
+    
     int confirmedPnr = 0;
     for (int i = 0; i < t103->totalSeats; i++) {
         if (t103->seats[i].isBooked) { confirmedPnr = t103->seats[i].pnr; break; }
@@ -175,7 +175,7 @@ int main(void) {
     check(getPosition(&t103->waitingList, wl[3]) == 1,
           "last remaining passenger is now WL1");
 
-    /* C has no destructors: free the passengers still waiting */
+    
     cleanupTrains();
 
     printf("\nResult: %d passed, %d failed\n", passed, failed);

@@ -13,9 +13,6 @@ static void copyName(char* dest, const char* src) {
     dest[NAME_LEN - 1] = '\0';
 }
 
-/* ---------------- seat helpers (private) ---------------- */
-
-/* Index of the first free seat, or -1 if the train is full.  O(seats) */
 static int findFreeSeat(const Train* train) {
     for (int i = 0; i < train->totalSeats; i++) {
         if (!train->seats[i].isBooked) {
@@ -46,8 +43,8 @@ static void freeSeat(Train* train, int seatIndex) {
     train->confirmedCount--;
 }
 
-/* Same name (ignoring case) and same age already on this train,
-   either holding a seat or waiting in the queue. */
+
+
 static bool isDuplicate(const Train* train, const char* name, int age) {
     for (int i = 0; i < train->totalSeats; i++) {
         const ConfirmedSeat* s = &train->seats[i];
@@ -64,7 +61,7 @@ static bool isDuplicate(const Train* train, const char* name, int age) {
     return false;
 }
 
-/* ---------------- booking ---------------- */
+
 
 BookingResult bookTicket(int trainNo, const char* name, int age, char gender) {
     BookingResult result;
@@ -74,13 +71,13 @@ BookingResult bookTicket(int trainNo, const char* name, int age, char gender) {
     result.seatNo = 0;
     result.position = 0;
 
-    /* 1) Validate the train */
+    
     Train* train = findTrain(trainNo);
     if (train == NULL) {
         return result;
     }
 
-    /* 2) Validate the passenger details */
+    
     bool validGender = (gender == 'M' || gender == 'F' || gender == 'O');
     if (name == NULL || name[0] == '\0' ||
         age < MIN_AGE || age > MAX_AGE || !validGender) {
@@ -88,13 +85,13 @@ BookingResult bookTicket(int trainNo, const char* name, int age, char gender) {
         return result;
     }
 
-    /* 3) Reject a duplicate booking on the same train */
+    
     if (isDuplicate(train, name, age)) {
         result.status = BOOKING_DUPLICATE;
         return result;
     }
 
-    /* 4) Seat free? -> confirmed */
+    
     int seatIndex = findFreeSeat(train);
     if (seatIndex != -1) {
         int pnr = generatePnr();
@@ -105,7 +102,7 @@ BookingResult bookTicket(int trainNo, const char* name, int age, char gender) {
         return result;
     }
 
-    /* 5) Train full -> waiting queue */
+    
     PassengerNode* node = createPassengerNode(0, name, age, gender, trainNo);
     if (node == NULL) {
         result.status = BOOKING_NO_MEMORY;
@@ -116,24 +113,24 @@ BookingResult bookTicket(int trainNo, const char* name, int age, char gender) {
 
     result.status = BOOKING_WAITING;
     result.pnr = node->pnr;
-    result.position = queueSize(&train->waitingList);   /* joined at the rear */
+    result.position = queueSize(&train->waitingList);   
     return result;
 }
 
-/* ---------------- promotion ---------------- */
+
 
 bool promoteFromWaiting(Train* train, int seatIndex, ConfirmedSeat* promoted) {
-    PassengerNode* node = dequeue(&train->waitingList);   /* first in line */
+    PassengerNode* node = dequeue(&train->waitingList);   
     if (node == NULL) {
-        return false;                                     /* nobody waiting */
+        return false;                                     
     }
     fillSeat(train, seatIndex, node->pnr, node->name, node->age, node->gender);
     *promoted = train->seats[seatIndex];
-    free(node);     /* dequeue handed ownership to us: free the node */
+    free(node);     
     return true;
 }
 
-/* ---------------- cancellation ---------------- */
+
 
 CancelResult cancelTicket(int pnr) {
     CancelResult result;
@@ -152,7 +149,7 @@ CancelResult cancelTicket(int pnr) {
 
     TicketInfo info = searchByPnr(pnr);
     if (info.state == TICKET_NOT_FOUND) {
-        return result;                       /* invalid PNR */
+        return result;                       
     }
 
     Train* train = info.train;
@@ -165,11 +162,11 @@ CancelResult cancelTicket(int pnr) {
         result.status = CANCEL_CONFIRMED;
         result.seatNo = info.seatNo;
 
-        /* Automatic promotion of the first waiting passenger */
+        
         result.promoted = promoteFromWaiting(train, seatIndex,
                                              &result.promotedPassenger);
     } else {
-        /* Waiting-list ticket: first, middle or last all handled by removeByPnr */
+        
         removeByPnr(&train->waitingList, pnr);
         result.status = CANCEL_WAITING;
         result.position = info.position;

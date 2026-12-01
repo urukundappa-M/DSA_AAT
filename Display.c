@@ -2,7 +2,7 @@
 #include "TrainManager.h"
 #include <stdio.h>
 
-/* Prints a line of n dashes, indented by two spaces. */
+
 static void printLine(int n) {
     printf("  ");
     for (int i = 0; i < n; i++) {
